@@ -1,3 +1,65 @@
+// Firebase Cloud Firestore Configuration (Paste your keys from console.firebase.google.com here)
+const firebaseConfig = {
+    apiKey: "",
+    authDomain: "",
+    projectId: "",
+    storageBucket: "",
+    messagingSenderId: "",
+    appId: ""
+};
+
+let db = null;
+let isFirebaseActive = false;
+
+function initFirebase() {
+    if (typeof firebase !== "undefined" && firebaseConfig && firebaseConfig.projectId) {
+        try {
+            if (!firebase.apps.length) {
+                firebase.initializeApp(firebaseConfig);
+            }
+            db = firebase.firestore();
+            isFirebaseActive = true;
+            console.log("🔥 Firebase Cloud Firestore Connected!");
+            setupFirebaseRealtimeListeners();
+        } catch (e) {
+            console.warn("Firebase Init fallback to LocalStorage:", e);
+        }
+    }
+}
+
+function setupFirebaseRealtimeListeners() {
+    if (!db) return;
+
+    db.collection("appData").doc("master").onSnapshot(doc => {
+        if (doc.exists) {
+            const data = doc.data();
+            if (data && data.transactions) {
+                appData = { ...appData, ...data };
+                localStorage.setItem("prajaseva_accounting_db", JSON.stringify(appData));
+                renderAboutUsPage();
+                renderPublicEventsGallery();
+                renderBirthdayAlerts();
+                renderDashboard();
+                renderTransactionsTable();
+                renderMembersTable();
+                renderEquipmentTable();
+                renderFuneralTable();
+                renderBloodDonorsTable();
+                renderBankTable();
+                generateReport();
+            }
+        }
+    });
+}
+
+function syncToFirebase() {
+    if (isFirebaseActive && db) {
+        db.collection("appData").doc("master").set(appData, { merge: true })
+          .then(() => console.log("🔥 Cloud Firestore Synced Successfully"))
+          .catch(err => console.error("Firebase Sync Error:", err));
+    }
+}
+
 // Application State
 let appData = {
     transactions: [],
@@ -24,6 +86,7 @@ let activeLightboxIdx = 0;
 
 // Initialize App
 document.addEventListener("DOMContentLoaded", () => {
+    initFirebase();
     loadData();
     setupEventListeners();
     applyLanguage();
@@ -113,6 +176,7 @@ function seedInitialData() {
 
 function saveData() {
     localStorage.setItem("prajaseva_accounting_db", JSON.stringify(appData));
+    syncToFirebase();
 }
 
 // Language Switching
