@@ -21,6 +21,13 @@ function initFirebase() {
             db = firebase.firestore();
             isFirebaseActive = true;
             console.log("🔥 Firebase Cloud Firestore Connected!");
+            
+            const badge = document.getElementById("firebaseStatusBadge");
+            if (badge) {
+                badge.style.display = "inline-flex";
+                badge.innerHTML = `<span style="width:8px; height:8px; background:#10B981; border-radius:50%; display:inline-block; box-shadow:0 0 6px #10B981;"></span> 🔥 Cloud DB: Live Synced`;
+            }
+
             setupFirebaseRealtimeListeners();
         } catch (e) {
             console.warn("Firebase Init fallback to LocalStorage:", e);
