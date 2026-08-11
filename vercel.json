@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "name": "prajaseva-portal",
+  "cleanUrls": true,
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/$1"
+    }
+  ]
+}
