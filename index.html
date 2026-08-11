@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ප්‍රජාසේවා පදනම - එක්වත්ත / මහවත්ත ප්‍රජා සත්‍යකාර්ය පද්ධතිය</title>
+    <!-- Google Fonts: Inter & Noto Sans Sinhala -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Sinhala:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand-header">
+                <div class="logo-wrapper">
+                    <i class="fa-solid fa-hands-holding-circle logo-icon"></i>
+                </div>
+                <div class="brand-title">
+                    <h2 data-i18n="appName">ප්‍රජාසේවා පදනම</h2>
+                    <span data-i18n="appSub">එක්වත්ත - මහවත්ත ප්‍රදේශය</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <div class="nav-section-title">
+                    <span data-i18n="publicSecTitle">🌐 පොදු ප්‍රජා සේවාවන්</span>
+                </div>
+                <button class="nav-item active" data-tab="home">
+                    <div class="nav-item-content">
+                        <i class="fa-solid fa-house"></i>
+                        <span data-i18n="homeTab">ප්‍රධාන පිටුව (Public Home)</span>
+                    </div>
+                </button>
+                <button class="nav-item" data-tab="about">
+                    <div class="nav-item-content">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span data-i18n="aboutTab">අප ගැන (About Us)</span>
+                    </div>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="deepmoc-branding">
+                    <i class="fa-solid fa-code"></i> Developed by Deepmoc (Pvt) Ltd
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="topbar">
+                <div class="page-title-container">
+                    <h1 id="pageTitle">ප්‍රධාන පිටුව (Public Home)</h1>
+                    <p id="pageSubtitle">එක්වත්ත - මහවත්ත ප්‍රජාසේවා පදනමේ නිල සමාජ සත්‍යකාර්ය පද්ධතිය</p>
+                </div>
+                
+                <div class="topbar-actions">
+                    <!-- Language Switcher Pill -->
+                    <div class="lang-switcher">
+                        <button class="lang-btn active" id="btnLangSi" onclick="setLanguage('si')">🇱🇰 සිංහල</button>
+                        <button class="lang-btn" id="btnLangEn" onclick="setLanguage('en')">🇬🇧 English</button>
+                    </div>
+
+                    <!-- Top Right Administration Dropdown Menu (Secured for Officers) -->
+                    <div class="admin-dropdown-wrapper" id="adminDropdownWrapper">
+                        <button class="btn btn-primary admin-trigger-btn" id="adminMenuTriggerBtn" onclick="handleAdminMenuClick()">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <span id="adminMenuBtnText">🔐 පාලන අංශය (Administration)</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+
+                        <div class="admin-dropdown-menu" id="adminDropdownMenu">
+                            <div class="admin-menu-header">
+                                <span id="adminRoleBadge" class="badge badge-prajaseva">Public View</span>
+                                <small id="adminRoleText">Authorized Personnel Only</small>
+                            </div>
+                            <div class="admin-menu-body">
+                                <button class="admin-menu-item" onclick="navigateAdminTab('dashboard')">
+                                    <i class="fa-solid fa-chart-pie"></i> <span data-i18n="dashTab">ප්‍රධාන පුවරුව (Dashboard)</span>
+                                </button>
+                                <button class="admin-menu-item" onclick="navigateAdminTab('transactions')">
+                                    <i class="fa-solid fa-file-invoice-dollar"></i> <span data-i18n="txTab">ලැබීම් හා ගෙවීම් (Transactions)</span>
+                                </button>
+                                <button class="admin-menu-item" onclick="navigateAdminTab('members')">
+                                    <i class="fa-solid fa-users"></i> <span data-i18n="memTab">සාමාජික & පවුලේ ලේඛනය</span>
+                                </button>
+                                <button class="admin-menu-item" onclick="navigateAdminTab('equipment')">
+                                    <i class="fa-solid fa-boxes-stacked"></i> <span data-i18n="eqTab">වත්කම් ලේඛනය (Asset Register)</span>
+                                </button>
+                                <button class="admin-menu-item" onclick="navigateAdminTab('funeral')">
+                                    <i class="fa-solid fa-ribbon"></i> <span data-i18n="funeralTab">අවමංගල්‍යාධාර ලේඛනය</span>
+                                </button>
+                                <button class="admin-menu-item" onclick="navigateAdminTab('blood')">
+                                    <i class="fa-solid fa-droplet" style="color:#EF4444"></i> <span data-i18n="bloodTab">අදිසි ලේ දායකයින්</span>
+                                </button>
+                                <button class="admin-menu-item" onclick="navigateAdminTab('banking')">
+                                    <i class="fa-solid fa-building-columns"></i> <span data-i18n="bankTab">තැන්පතු හා බැංකු</span>
+                                </button>
+                                <button class="admin-menu-item" onclick="navigateAdminTab('reports')">
+                                    <i class="fa-solid fa-file-contract"></i> <span data-i18n="repTab">ගිණුම් ප්‍රකාශනය</span>
+                                </button>
+                                
+                                <div class="admin-menu-divider"></div>
+                                
+                                <button class="admin-menu-item action-item" onclick="openNewTransactionModal()">
+                                    <i class="fa-solid fa-plus-circle" style="color:var(--accent-green);"></i> <span>අලුත් ගනුදෙනුවක් (New Transaction)</span>
+                                </button>
+                                <button class="admin-menu-item action-item" onclick="exportCSV()">
+                                    <i class="fa-solid fa-file-csv" style="color:#0284C7;"></i> <span>Export CSV</span>
+                                </button>
+                                <button class="admin-menu-item action-item" onclick="exportDataJSON()">
+                                    <i class="fa-solid fa-download" style="color:#D97706;"></i> <span>Backup JSON</span>
+                                </button>
+                                <button class="admin-menu-item action-item" onclick="triggerImportJSON()">
+                                    <i class="fa-solid fa-upload" style="color:#8B5CF6;"></i> <span>Restore JSON</span>
+                                </button>
+                                
+                                <button class="admin-menu-item action-item" style="color:var(--primary-color); font-weight:700;" onclick="resetSystemDataToOfficialPDF()">
+                                    <i class="fa-solid fa-arrows-rotate"></i> <span>දත්ත Re-Sync (Official PDF Data)</span>
+                                </button>
+                                <div class="admin-menu-divider"></div>
+                                <button class="admin-menu-item logout-item" onclick="logoutOfficer()">
+                                    <i class="fa-solid fa-right-from-bracket"></i> <span>පාලන අංශයෙන් ඉවත් වන්න (Logout)</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Financial Management Sub-Nav Bar (Visible inside Secured Admin Pages) -->
+            <div id="financialSubnav" class="financial-subnav" style="display:none;">
+                <button class="financial-subnav-btn" data-subtab="dashboard" onclick="switchTab('dashboard')">
+                    <i class="fa-solid fa-chart-pie"></i> <span data-i18n="subDash">ප්‍රධාන පුවරුව (Dashboard)</span>
+                </button>
+                <button class="financial-subnav-btn" data-subtab="transactions" onclick="switchTab('transactions')">
+                    <i class="fa-solid fa-file-invoice-dollar"></i> <span data-i18n="subTx">ලැබීම් හා ගෙවීම් (Transactions)</span>
+                </button>
+                <button class="financial-subnav-btn" data-subtab="banking" onclick="switchTab('banking')">
+                    <i class="fa-solid fa-building-columns"></i> <span data-i18n="subBank">තැන්පතු හා බැංකු (Banking & FDs)</span>
+                </button>
+                <button class="financial-subnav-btn" data-subtab="reports" onclick="switchTab('reports')">
+                    <i class="fa-solid fa-file-contract"></i> <span data-i18n="subRep">ගිණුම් ප්‍රකාශනය (Statements)</span>
+                </button>
+            </div>
+
+            <!-- TAB 1: Public Home Page (VISITOR ACCESSIBLE) -->
+            <section id="tab-home" class="tab-page active">
+                <div class="hero-banner" style="background: linear-gradient(rgba(139,30,45,0.85), rgba(88,17,27,0.92)), url('images/hero.jpg') center/cover no-repeat;">
+                    <h1 data-i18n="heroTitle">ප්‍රජාසේවා පදනම - එක්වත්ත / මහවත්ත ප්‍රදේශය</h1>
+                    <p data-i18n="heroSubtitle">ගම් ප්‍රදේශයේ පොදු අභිවෘද්ධිය, මරණාධාර සුබසාධනය, ශිෂ්‍යත්ව ප්‍රදානය සහ ආගමික-සංස්කෘතික සත්‍යකාර්යයන් උදෙසා කැපවුණු නිල ප්‍රජා සංවිධානය.</p>
+                    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                        <button class="btn btn-primary" style="background:var(--secondary-color); color:var(--primary-color); font-weight:700;" onclick="openPublicJoinModal()">
+                            <i class="fa-solid fa-user-plus"></i> <span data-i18n="joinMemberBtn">සාමාජිකයෙකු ලෙස එක්වන්න (Join Us)</span>
+                        </button>
+                        <button class="btn btn-secondary" style="color:var(--primary-color);" onclick="openAuthModal()">
+                            <i class="fa-solid fa-shield-halved"></i> <span data-i18n="portalLoginBtn">පාලන අංශයට පිවිසෙන්න (Administration Login)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Admin / Officer Action Bar for Public Home Page -->
+                <div class="card-panel" style="margin-bottom:24px;">
+                    <div class="panel-header flex-between">
+                        <div>
+                            <h3><i class="fa-solid fa-camera-retro" style="color:var(--secondary-color);"></i> <span data-i18n="galleryTitle">ප්‍රජා සත්‍යකාර්ය ඡායාරූප සහ උත්සව (Community Events & Photo Gallery)</span></h3>
+                            <p data-i18n="gallerySub">ප්‍රජාසේවා පදනමේ වාර්ෂික උත්සව, දන්සල් සහ සමාජ සත්‍යකාර්ය ඡායාරූප එකතුව</p>
+                        </div>
+                        <div id="adminEventBtnContainer">
+                            <!-- Show Add Event Button if Officer Authed -->
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Multi-Photo Events Gallery Showcase Grid -->
+                    <div class="public-features-grid" id="publicEventsGalleryGrid">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Community Impact Cards -->
+                <div class="public-features-grid">
+                    <div class="feature-box">
+                        <div class="feature-icon"><i class="fa-solid fa-vault"></i></div>
+                        <h3 data-i18n="finStrengthTitle">සුරක්ෂිත අරමුදල් ශක්තිය</h3>
+                        <p data-i18n="finStrengthDesc">කොමර්ෂල් බැංකුව සහ ජාතික ඉතිරිකිරීමේ බැංකුවේ (NSB) ස්ථාවර තැන්පතු තුළ රු. 1,195,295.00 ක සුරක්ෂිත මුදල් තැන්පතු.</p>
+                    </div>
+
+                    <div class="feature-box">
+                        <div class="feature-icon"><i class="fa-solid fa-ribbon"></i></div>
+                        <h3 data-i18n="funeralReliefTitle">මරණාධාර සහන පද්ධතිය</h3>
+                        <p data-i18n="funeralReliefDesc">ප්‍රදේශයේ පවුල් වෙනුවෙන් ක්ෂණික අවමංගල්‍යාධාර ගෙවීම් සහ පොදු ශාලා-උපකරණ නොමිලේ සැපයීම.</p>
+                    </div>
+
+                    <div class="feature-box">
+                        <div class="feature-icon"><i class="fa-solid fa-hands-praying"></i></div>
+                        <h3 data-i18n="socialActivitiesTitle">ආගමික හා සමාජ සත්‍යකාර්යයන්</h3>
+                        <p data-i18n="socialActivitiesDesc">වාර්ෂික අලුත් අවුරුදු උත්සව, වෙසක්/පොසොන් ආප්ප දන්සල සහ අනුරාධපුර වාර්ෂික වන්දනා ගමන් සංවිධානය.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NEW TAB: About Us & AGM Committee Management -->
+            <section id="tab-about" class="tab-page">
+                <div class="card-panel" style="margin-bottom:24px;">
+                    <div class="panel-header flex-between">
+                        <div>
+                            <h3><i class="fa-solid fa-circle-info" style="color:var(--primary-color);"></i> <span data-i18n="aboutTitle">ප්‍රජාසේවා පදනම පිළිබඳව සහ නිලධාරී මණ්ඩලය</span></h3>
+                        </div>
+                        <div id="adminCommitteeConfigBtnContainer">
+                            <!-- Show Admin Config Committee Button if Officer Authed -->
+                        </div>
+                    </div>
+
+                    <div style="background:var(--primary-light); padding:20px; border-radius:var(--radius-md); border-left:4px solid var(--primary-color); margin-bottom:24px;">
+                        <h4 style="color:var(--primary-color); margin-bottom:8px;"><i class="fa-solid fa-location-dot"></i> සංවිධානයේ නිල ලිපිනය</h4>
+                        <p style="font-size:1.05rem; font-weight:600;"><span data-i18n="aboutAddressVal">නො. 12, මහවත්ත පාර, එක්වත්ත / මහවත්ත ප්‍රදේශය</span></p>
+                    </div>
+
+                    <!-- Executive Committee Official Group Photo Showcase Card -->
+                    <div class="card-panel" style="margin-bottom:28px; background:linear-gradient(135deg, #0F172A, #1E293B); color:white; border:1px solid var(--secondary-color);">
+                        <div class="panel-header flex-between">
+                            <div>
+                                <h3 style="color:var(--secondary-color);"><i class="fa-solid fa-people-group"></i> <span data-i18n="groupPhotoTitle">ප්‍රජාසේවා පදනමේ නිලධාරී මණ්ඩලයේ නිල සමූහ ඡායාරූපය</span></h3>
+                                <p style="color:#94A3B8;" data-i18n="groupPhotoSub">වාර්ෂික මහා සභා රැස්වීමේදී පත්වූ නිලධාරී මණ්ඩලය සහ කාරක සභිකයින්ගේ නිල සමූහ ඡායාරූපය 2026</p>
+                            </div>
+                            <div id="adminGroupPhotoBtnContainer">
+                                <!-- Show Upload Group Photo Button if Officer Authed -->
+                            </div>
+                        </div>
+                        
+                        <div style="border-radius:var(--radius-md); overflow:hidden; border:2px solid rgba(212,175,55,0.4); text-align:center; background:#000;">
+                            <img id="executiveGroupPhotoImg" src="images/hero.jpg" alt="Executive Group Photo" style="width:100%; max-height:420px; object-fit:cover;">
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Executive Officers Showcase Grid with Photos -->
+                    <h4 style="margin-bottom:16px; font-weight:700; color:var(--text-main);"><i class="fa-solid fa-user-shield" style="color:var(--secondary-color);"></i> <span data-i18n="executiveTitle">කාර්ය සාධක නිලධාරී මණ්ඩලය (Executive Officers)</span></h4>
+                    <div class="public-features-grid" id="executiveOfficersGrid" style="margin-bottom:28px;">
+                        <!-- Dynamic -->
+                    </div>
+
+                    <!-- Dynamic AGM Elected Committee Members List with Photos -->
+                    <h4 style="margin-bottom:16px; font-weight:700; color:var(--text-main);"><i class="fa-solid fa-users"></i> <span data-i18n="committeeTitle">මහා සභා රැස්වීමෙන් පත්වූ කාරක සභිකයින් (Committee Members)</span></h4>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ඡායාරූපය (Photo)</th>
+                                    <th>නම (Member Name)</th>
+                                    <th>ධුරය (Position)</th>
+                                    <th>ප්‍රදේශය (Region)</th>
+                                    <th>දුරකථන අංකය</th>
+                                    <th class="text-center">ක්‍රියාකාරකම්</th>
+                                </tr>
+                            </thead>
+                            <tbody id="committeeTableBody">
+                                <!-- Dynamic -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Developed by Deepmoc (Pvt) Ltd Banner -->
+                    <div style="margin-top:32px; padding:16px; background:#0F172A; color:#F8FAFC; border-radius:var(--radius-md); text-align:center;">
+                        <p style="font-size:0.95rem; font-weight:600;">
+                            <i class="fa-solid fa-code-branch" style="color:var(--secondary-color);"></i> System Designed & Developed by <strong>Deepmoc (Pvt) Ltd</strong>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: Dashboard (SECURED ADMIN) -->
+            <section id="tab-dashboard" class="tab-page">
+                <!-- Birthday Celebrations Alert Banner -->
+                <div class="birthday-alert-card" id="birthdayAlertBox">
+                    <div class="birthday-alert-header">
+                        <i class="fa-solid fa-cake-candles" style="font-size:1.5rem; color:#B45309;"></i>
+                        <h4 data-i18n="birthdayTitle">මෙම මාසයේ සහ අද දින උපන්දිනය සමරන සාමාජිකයින් (Birthday Celebrations)</h4>
+                    </div>
+                    <div class="birthday-items-grid" id="birthdayAlertList">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Summary Cards -->
+                <div class="kpi-grid">
+                    <div class="kpi-card income">
+                        <div class="kpi-icon"><i class="fa-solid fa-arrow-down-left"></i></div>
+                        <div class="kpi-info">
+                            <span data-i18n="totalIncome">මුළු ලැබීම් (Total Income)</span>
+                            <h3 id="dashTotalIncome">රු. 0.00</h3>
+                            <small class="kpi-trend positive"><i class="fa-solid fa-arrow-trend-up"></i> +8.5% මේ කාලයේ</small>
+                        </div>
+                    </div>
+                    <div class="kpi-card expense">
+                        <div class="kpi-icon"><i class="fa-solid fa-arrow-up-right"></i></div>
+                        <div class="kpi-info">
+                            <span data-i18n="totalExpense">මුළු ගෙවීම් (Total Expenses)</span>
+                            <h3 id="dashTotalExpense">රු. 0.00</h3>
+                            <small class="kpi-sub" id="dashExpenseSub">ප්‍රජාසේවා & මරණාධාර</small>
+                        </div>
+                    </div>
+                    <div class="kpi-card balance">
+                        <div class="kpi-icon"><i class="fa-solid fa-wallet"></i></div>
+                        <div class="kpi-info">
+                            <span data-i18n="cashBalance">අත ඉතිරිය (Cash Balance)</span>
+                            <h3 id="dashCashBalance">රු. 0.00</h3>
+                            <small class="kpi-sub" id="dashCashSub">ශේෂය (A - B)</small>
+                        </div>
+                    </div>
+                    <div class="kpi-card bank">
+                        <div class="kpi-icon"><i class="fa-solid fa-piggy-bank"></i></div>
+                        <div class="kpi-info">
+                            <span data-i18n="totalBank">මුළු තැන්පතු (Bank & FDs)</span>
+                            <h3 id="dashBankTotal">රු. 0.00</h3>
+                            <small class="kpi-sub">ස්ථාවර & ඉතිරිකිරීම්</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fund Breakdown Banner -->
+                <div class="fund-breakdown-grid">
+                    <div class="fund-card prajaseva-theme">
+                        <div class="fund-header">
+                            <i class="fa-solid fa-hands-holding-child"></i>
+                            <h4 data-i18n="prajasevaFund">ප්‍රජාසේවා පදනම අරමුදල</h4>
+                        </div>
+                        <div class="fund-metrics">
+                            <div><span data-i18n="incomeLabel">ලැබීම්:</span> <strong id="pjIncome">රු. 0.00</strong></div>
+                            <div><span data-i18n="expenseLabel">ගෙවීම්:</span> <strong id="pjExpense">රු. 0.00</strong></div>
+                            <div><span data-i18n="cashBalLabel">අත ඉතිරිය:</span> <strong id="pjBalance" class="highlight">රු. 0.00</strong></div>
+                            <div><span data-i18n="bankBalLabel">බැංකු/තැන්පතු:</span> <strong id="pjBank">රු. 0.00</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="fund-card maranadhara-theme">
+                        <div class="fund-header">
+                            <i class="fa-solid fa-ribbon"></i>
+                            <h4 data-i18n="maranadharaFund">මරණාධාර අරමුදල</h4>
+                        </div>
+                        <div class="fund-metrics">
+                            <div><span data-i18n="incomeLabel">ලැබීම්:</span> <strong id="mrIncome">රු. 0.00</strong></div>
+                            <div><span data-i18n="expenseLabel">ගෙවීම්:</span> <strong id="mrExpense">රු. 0.00</strong></div>
+                            <div><span data-i18n="cashBalLabel">අත ඉතිරිය:</span> <strong id="mrBalance" class="highlight">රු. 0.00</strong></div>
+                            <div><span data-i18n="bankBalLabel">බැංකු/තැන්පතු:</span> <strong id="mrBank">රු. 0.00</strong></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- President's Special Event Profitability Panel -->
+                <div class="card-panel" style="margin-bottom:24px;">
+                    <div class="panel-header">
+                        <h3><i class="fa-solid fa-award" style="color:var(--secondary-color)"></i> විශේෂ උත්සව ආදායම්-වියදම් සහ ශුද්ධ ඉතිරිය (Special Events Surplus Tracker)</h3>
+                    </div>
+                    <div class="event-performance-grid">
+                        <div class="event-perf-card">
+                            <div class="event-title"><i class="fa-solid fa-sun"></i> අලුත් අවුරුදු උත්සවය 2026</div>
+                            <div class="event-row"><span>ලැබීම්:</span> <strong>රු. 205,500.00</strong></div>
+                            <div class="event-row"><span>වියදම්:</span> <strong style="color:var(--accent-red);">රු. 160,034.00</strong></div>
+                            <div class="event-row highlight"><span>ශුද්ධ ඉතිරිය (Surplus):</span> <strong style="color:var(--accent-green);">+රු. 45,466.00</strong></div>
+                        </div>
+
+                        <div class="event-perf-card">
+                            <div class="event-title"><i class="fa-solid fa-bowl-rice"></i> ආප්ප දන්සල (Hopper Dansala)</div>
+                            <div class="event-row"><span>ලැබීම්:</span> <strong>රු. 341,500.00</strong></div>
+                            <div class="event-row"><span>වියදම්:</span> <strong style="color:var(--accent-red);">රු. 206,380.00</strong></div>
+                            <div class="event-row highlight"><span>ශුද්ධ ඉතිරිය (Surplus):</span> <strong style="color:var(--accent-green);">+රු. 135,120.00</strong></div>
+                        </div>
+
+                        <div class="event-perf-card">
+                            <div class="event-title"><i class="fa-solid fa-mountain"></i> අනුරාධපුර වන්දනා ගමන</div>
+                            <div class="event-row"><span>ලැබීම් (DITWA Donation):</span> <strong>රු. 325,000.00</strong></div>
+                            <div class="event-row"><span>ගමන් වියදම්:</span> <strong style="color:var(--accent-red);">රු. 481,000.00</strong></div>
+                            <div class="event-row highlight"><span>සහායක අරමුදලින්:</span> <strong style="color:var(--primary-color);">රු. 156,000.00</strong></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Charts Section -->
+                <div class="dashboard-secondary-grid" style="margin-bottom: 24px;">
+                    <div class="card-panel">
+                        <div class="panel-header">
+                            <h3><i class="fa-solid fa-chart-column"></i> <span data-i18n="incomeVsExpenseChart">මාසික ලැබීම් හා ගෙවීම් ප්‍රස්ථාරය (Income vs Expense Chart)</span></h3>
+                        </div>
+                        <div style="height: 260px; position: relative;">
+                            <canvas id="cashFlowChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card-panel">
+                        <div class="panel-header">
+                            <h3><i class="fa-solid fa-chart-pie"></i> <span data-i18n="fundRatioChart">අරමුදල් අනුපාතය (Fund Distribution)</span></h3>
+                        </div>
+                        <div style="height: 260px; position: relative; display:flex; justify-content:center;">
+                            <canvas id="fundRatioChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Activity & FD Maturing Alerts -->
+                <div class="dashboard-secondary-grid">
+                    <div class="card-panel">
+                        <div class="panel-header">
+                            <h3><i class="fa-solid fa-clock-rotate-left"></i> <span data-i18n="recentTx">මෑතකදී ඇතුළත් කළ ගනුදෙනු</span></h3>
+                            <button class="btn-text" onclick="switchTab('transactions')" data-i18n="viewAll">සියල්ල බලන්න</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th data-i18n="date">දිනය</th>
+                                        <th data-i18n="type">වර්ගය</th>
+                                        <th data-i18n="fund">අරමුදල</th>
+                                        <th data-i18n="description">විස්තරය</th>
+                                        <th class="text-right" data-i18n="amount">වටිනාකම (රු.)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dashRecentTxBody">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card-panel">
+                        <div class="panel-header">
+                            <h3><i class="fa-solid fa-bell"></i> <span data-i18n="bankSummary">බැංකු තැන්පතු සාරාංශය</span></h3>
+                            <button class="btn-text" onclick="switchTab('banking')" data-i18n="viewDeposits">තැන්පතු වෙත</button>
+                        </div>
+                        <div class="fd-summary-list" id="dashFDAlertList">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: Transactions (SECURED ADMIN) -->
+            <section id="tab-transactions" class="tab-page">
+                <div class="card-panel">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                        <h3 style="color:var(--primary-color); font-weight:700; font-size:1.1rem;"><i class="fa-solid fa-file-invoice-dollar"></i> ලැබීම් හා ගෙවීම් මුළු ලේඛනය</h3>
+                        <div style="display:flex; gap:10px;">
+                            <button class="btn btn-secondary btn-sm" onclick="downloadSampleTransactionsCSV()">
+                                <i class="fa-solid fa-file-excel"></i> Excel Template එක Download
+                            </button>
+                            <button class="btn btn-primary btn-sm" style="background:#047857;" onclick="openCSVImportModal('TRANSACTIONS')">
+                                <i class="fa-solid fa-file-import"></i> Excel / CSV Import කරන්න
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filter-toolbar">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="txSearchInput" placeholder="ගනුදෙනු විස්තර සොයන්න..." oninput="renderTransactionsTable()">
+                        </div>
+                        <div class="filter-group">
+                            <select id="txTypeFilter" onchange="renderTransactionsTable()">
+                                <option value="ALL">සියලු වර්ග (ලැබීම්/ගෙවීම්)</option>
+                                <option value="INCOME">ලැබීම් පමණක් (Income)</option>
+                                <option value="EXPENSE">ගෙවීම් පමණක් (Expenses)</option>
+                            </select>
+                            <select id="txFundFilter" onchange="renderTransactionsTable()">
+                                <option value="ALL">සියලු අරමුදල්</option>
+                                <option value="PRAJASEVA">ප්‍රජාසේවා පදනම</option>
+                                <option value="MARANADHARA">මරණාධාර</option>
+                            </select>
+                            <select id="txCategoryFilter" onchange="renderTransactionsTable()">
+                                <option value="ALL">සියලු කාණ්ඩ</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="date">දිනය</th>
+                                    <th data-i18n="type">වර්ගය</th>
+                                    <th data-i18n="fund">අරමුදල</th>
+                                    <th data-i18n="category">කාණ්ඩය</th>
+                                    <th data-i18n="description">විස්තරය / විවුචර් නො.</th>
+                                    <th class="text-right" data-i18n="amount">මුදල (රු.)</th>
+                                    <th class="text-center">බිල්පත / Receipt</th>
+                                    <th class="text-center" data-i18n="actions">ක්‍රියාකාරකම්</th>
+                                </tr>
+                            </thead>
+                            <tbody id="txTableBody">
+                                <!-- Dynamic -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: Members & Family Onboarding (SECURED ADMIN) -->
+            <section id="tab-members" class="tab-page">
+                <!-- Officer Approval Queue Panel for Pending Member Join Applications -->
+                <div class="card-panel" id="pendingJoinRequestsPanel" style="display:none; border:2px solid var(--secondary-color); margin-bottom:20px;">
+                    <div class="panel-header">
+                        <h3><i class="fa-solid fa-user-clock" style="color:var(--secondary-color);"></i> <span data-i18n="pendingRequestsTitle">ලැබී ඇති අලුත් සාමාජිකත්ව ඉල්ලීම් (Pending Member Applications)</span></h3>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>අයදුම්කරුගේ නම & NIC</th>
+                                    <th>වෘත්තිය & ලේ කාණ්ඩය</th>
+                                    <th>දුරකථන අංකය</th>
+                                    <th>ලිපිනය</th>
+                                    <th class="text-center">තීරණය (Approval Action)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pendingRequestsTableBody">
+                                <!-- Dynamic -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card-panel">
+                    <div class="panel-header flex-between">
+                        <div>
+                            <h3><i class="fa-solid fa-id-card"></i> <span data-i18n="memTitle">සාමාජිකයින් සහ පවුලේ තොරතුරු ලේඛනය</span></h3>
+                            <p data-i18n="memSub">සාමාජිකයින්ගේ වෘත්තිය, පවුලේ සාමාජිකයින්, ජා.හැ. සහ උපන්දිනයන්</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="openAddMemberModal()" data-i18n="newMemBtn">
+                            <i class="fa-solid fa-user-plus"></i> අලුත් සාමාජිකයෙක් එකතු කරන්න
+                        </button>
+                    </div>
+
+                    <div class="filter-toolbar">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="memberSearchInput" placeholder="නම, සාමාජික අංකය, වෘත්තිය හෝ ලිපිනය..." oninput="renderMembersTable()">
+                        </div>
+                        <div class="filter-group">
+                            <select id="memberStatusFilter" onchange="renderMembersTable()">
+                                <option value="ALL">සියලු සාමාජිකයින්</option>
+                                <option value="ACTIVE">සක්‍රීය (2026 ගෙවූ)</option>
+                                <option value="ARREARS">හිඟ මුදල් සහිත</option>
+                                <option value="COMMITTEE">කාරක සභිකයින් (Committee Members)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="memberCode">සා. අංකය</th>
+                                    <th data-i18n="memberName">නම, ජා.හැ. & ධුරය</th>
+                                    <th data-i18n="profession">වෘත්තිය & ලේ කාණ්ඩය</th>
+                                    <th data-i18n="familyMembers">පවුලේ සාමාජිකයින්</th>
+                                    <th data-i18n="lastPaidYear">ගෙවූ වර්ෂය</th>
+                                    <th data-i18n="annualFee">වාර්ෂික ගාස්තුව</th>
+                                    <th class="text-center" data-i18n="status">තත්ත්වය</th>
+                                    <th class="text-center" data-i18n="actions">ක්‍රියාකාරකම්</th>
+                                </tr>
+                            </thead>
+                            <tbody id="membersTableBody">
+                                <!-- Dynamic -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: Fixed Asset Register (SECURED ADMIN) -->
+            <section id="tab-equipment" class="tab-page">
+                <div class="card-panel">
+                    <div class="panel-header flex-between">
+                        <div>
+                            <h3><i class="fa-solid fa-boxes-stacked"></i> <span data-i18n="eqTitle">ප්‍රජාසේවා පදනමේ ස්ථාවර වත්කම් ලේඛනය (Asset Register)</span></h3>
+                        </div>
+                        <button class="btn btn-primary" onclick="openAddEquipmentModal()" data-i18n="newEqBtn">
+                            <i class="fa-solid fa-plus"></i> අලුත් වත්කමක් එකතු කරන්න
+                        </button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="assetName">වත්කමේ / භාණ්ඩයේ නම</th>
+                                    <th data-i18n="category">කාණ්ඩය</th>
+                                    <th class="text-center" data-i18n="totalQty">ප්‍රමාණය</th>
+                                    <th data-i18n="acquisitionDate">ලබාගත් / මිලදී ගත් දිනය</th>
+                                    <th class="text-right" data-i18n="estimatedValue">තක්සේරු වටිනාකම (රු.)</th>
+                                    <th data-i18n="conditionLocation">තත්ත්වය / පවතින ස්ථානය</th>
+                                    <th class="text-center" data-i18n="actions">ක්‍රියාකාරකම්</th>
+                                </tr>
+                            </thead>
+                            <tbody id="equipmentTableBody">
+                                <!-- Dynamic -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 6: Funeral Aid Claims (SECURED ADMIN) -->
+            <section id="tab-funeral" class="tab-page">
+                <div class="card-panel">
+                    <div class="panel-header flex-between">
+                        <div>
+                            <h3><i class="fa-solid fa-ribbon"></i> <span data-i18n="funeralTitle">මරණාධාර සහ සුබසාධන ගෙවීම් ලේඛනය</span></h3>
+                            <p data-i18n="funeralSub">සාමාජිකයින් සහ පවුල් වෙනුවෙන් අවමංගල්‍යාධාර ගෙවීම්</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="openAddFuneralClaimModal()" data-i18n="newClaimBtn">
+                            <i class="fa-solid fa-plus"></i> අලුත් හිමිකම් පෑමක් ඇතුළත් කරන්න
+                        </button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="claimNo">හිමිකම් නො.</th>
+                                    <th data-i18n="memberName">සාමාජිකයා</th>
+                                    <th data-i18n="deceasedRelation">අභාවප්‍රාප්ත ඥාතියා</th>
+                                    <th data-i18n="date">දිනය</th>
+                                    <th data-i18n="voucherNo">විවුචර් නො.</th>
+                                    <th class="text-right" data-i18n="amount">ගෙවූ මුදල (රු.)</th>
+                                    <th class="text-center" data-i18n="status">තත්ත්වය</th>
+                                </tr>
+                            </thead>
+                            <tbody id="funeralTableBody">
+                                <!-- Dynamic -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 7: Blood Donors Directory (SECURED ADMIN) -->
+            <section id="tab-blood" class="tab-page">
+                <div class="card-panel">
+                    <div class="panel-header flex-between">
+                        <div>
+                            <h3><i class="fa-solid fa-droplet" style="color:#EF4444"></i> <span data-i18n="bloodTitle">අදිසි ලේ දායක නාමලේඛනය (Blood Donors)</span></h3>
+                            <p data-i18n="bloodSub">ප්‍රදේශයේ හදිසි වෛද්‍ය අවශ්‍යතා සඳහා ලේ කාණ්ඩ අනුව සාමාජිකයින්</p>
+                        </div>
+                        <div class="filter-group">
+                            <select id="bloodGroupFilter" onchange="renderBloodDonorsTable()">
+                                <option value="ALL">සියලු ලේ කාණ්ඩ (All Groups)</option>
+                                <option value="O+">O+ (Positive)</option>
+                                <option value="A+">A+ (Positive)</option>
+                                <option value="B+">B+ (Positive)</option>
+                                <option value="AB+">AB+ (Positive)</option>
+                                <option value="O-">O- (Negative)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="profession">ලේ කාණ්ඩය</th>
+                                    <th data-i18n="memberName">සාමාජිකයාගේ නම</th>
+                                    <th>දුරකථන අංකය</th>
+                                    <th>ලිපිනය</th>
+                                    <th class="text-center">WhatsApp හදිසි ඇමතුම</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bloodTableBody">
+                                <!-- Dynamic -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 8: Banking (SECURED ADMIN) -->
+            <section id="tab-banking" class="tab-page">
+                <div class="card-panel">
+                    <div class="panel-header flex-between">
+                        <div>
+                            <h3><i class="fa-solid fa-vault"></i> <span data-i18n="bankTitle">ස්ථාවර තැන්පතු සහ බැංකු ගිණුම් කළමනාකරණය</span></h3>
+                            <p data-i18n="bankSub">කොමර්ෂල් බැංකුව, ජාතික ඉතිරිකිරීමේ බැංකුව (NSB) සහ ස්ථාවර තැන්පතු ශේෂයන්</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="openAddBankModal()" data-i18n="newBankBtn">
+                            <i class="fa-solid fa-plus"></i> අලුත් තැන්පතුවක් / ගිණුමක්
+                        </button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="bankName">බැංකුව / ආයතනය</th>
+                                    <th data-i18n="accNo">ගිණුම් / ණය පත්‍ර අංකය</th>
+                                    <th data-i18n="accType">ගිණුම් වර්ගය</th>
+                                    <th data-i18n="fund">අරමුදල</th>
+                                    <th data-i18n="maturityDate">කල්පිරෙන දිනය</th>
+                                    <th class="text-right" data-i18n="balance">ශේෂය (රු.)</th>
+                                    <th class="text-center" data-i18n="actions">ක්‍රියාකාරකම්</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bankTableBody">
+                                <!-- Dynamic -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 9: Reports (SECURED ADMIN - MATCHES OFFICIAL COMMITTEE FORMAT 100%) -->
+            <section id="tab-reports" class="tab-page">
+                <div class="card-panel">
+                    <div class="panel-header flex-between print-hide">
+                        <div>
+                            <h3><i class="fa-solid fa-print"></i> <span data-i18n="repTitle">ලැබීම් සහ ගෙවීම් ගිණුම් ප්‍රකාශනය (Financial Statement)</span></h3>
+                            <p data-i18n="repSub">නිල වාර්තාව පරිදි ලැබීම් සහ ගෙවීම් ප්‍රකාශනය මුද්‍රණය කිරීමට හෝ PDF ලෙස ලබා ගැනීමට</p>
+                        </div>
+                        <div class="report-controls">
+                            <label>කාලපරිච්ඡේදය:</label>
+                            <input type="date" id="reportStartDate" value="2026-01-01" onchange="generateReport()">
+                            <span>සිට</span>
+                            <input type="date" id="reportEndDate" value="2026-07-31" onchange="generateReport()">
+                            <button class="btn btn-primary" onclick="window.print()" data-i18n="printBtn">
+                                <i class="fa-solid fa-print"></i> මුද්‍රණය (Print Official PDF)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Official Statement Sheet (Structured 100% Identical to Committee WhatsApp Format) -->
+                    <div class="statement-container official-whatsapp-sheet" id="printableStatement">
+                        <div class="statement-header-minimal">
+                            <h2>ප්‍රජාසේවා පදනම - එක්වත්ත / මහවත්ත ප්‍රදේශය</h2>
+                            <h3 id="statementPeriodTitle">01-01-2026 සිට 31-07-2026 දක්වා කාලච්ඡේදය සඳහා මුදල් ලැබීම් සහ ගෙවීම්</h3>
+                        </div>
+
+                        <!-- Dual Month vs YTD Cumulative Multi-Column Table -->
+                        <div class="official-statement-table-wrapper">
+                            <table class="official-stmt-table">
+                                <thead>
+                                    <tr>
+                                        <th rowspan="2" style="width:34%; text-align:left;">විස්තරය (Description)</th>
+                                        <th colspan="2" class="th-prajaseva">ප්‍රජාසේවා පදනම (රු.)</th>
+                                        <th colspan="2" class="th-maranadhara">මරණාධාර (රු.)</th>
+                                        <th rowspan="2" style="width:14%;" class="th-grand">එකතුව (රු.)<br><small>මුළු එකතුව</small></th>
+                                    </tr>
+                                    <tr>
+                                        <th style="width:13%;" id="thCurMonthPj">මෙම මාසයේ</th>
+                                        <th style="width:15%;">එකතු වූ අගය</th>
+                                        <th style="width:13%;" id="thCurMonthMr">මෙම මාසයේ</th>
+                                        <th style="width:15%;">එකතු වූ අගය</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="section-title-row">
+                                        <td colspan="6"><strong>ලැබීම් (RECEIPTS / INCOME)</strong></td>
+                                    </tr>
+                                </tbody>
+                                <tbody id="stmtIncomeBody">
+                                    <!-- Dynamic Income Rows -->
+                                </tbody>
+                                <tfoot>
+                                    <tr class="total-row-inc">
+                                        <td><strong>ලැබීම් එකතුව (A)</strong></td>
+                                        <td class="text-right" id="stmtCurPjInc">0</td>
+                                        <td class="text-right font-weight-bold" id="stmtPjInc">0</td>
+                                        <td class="text-right" id="stmtCurMrInc">0</td>
+                                        <td class="text-right font-weight-bold" id="stmtMrInc">0</td>
+                                        <td class="text-right font-weight-bold" id="stmtGrandInc">0</td>
+                                    </tr>
+                                </tfoot>
+                                <tbody>
+                                    <tr class="section-title-row">
+                                        <td colspan="6"><strong>ගෙවීම් (PAYMENTS / EXPENSES)</strong></td>
+                                    </tr>
+                                </tbody>
+                                <tbody id="stmtExpenseBody">
+                                    <!-- Dynamic Expense Rows -->
+                                </tbody>
+                                <tfoot>
+                                    <tr class="total-row-exp">
+                                        <td><strong>ගෙවීම් එකතුව (B)</strong></td>
+                                        <td class="text-right" id="stmtCurPjExp">0</td>
+                                        <td class="text-right font-weight-bold" id="stmtPjExp">0</td>
+                                        <td class="text-right" id="stmtCurMrExp">0</td>
+                                        <td class="text-right font-weight-bold" id="stmtMrExp">0</td>
+                                        <td class="text-right font-weight-bold" id="stmtGrandExp">0</td>
+                                    </tr>
+                                    <tr class="balance-row-cash">
+                                        <td><strong>අත ඉතිරිය (A - B)</strong></td>
+                                        <td class="text-right" id="stmtCurPjBal">0</td>
+                                        <td class="text-right font-weight-bold" id="stmtPjBal">0</td>
+                                        <td class="text-right" id="stmtCurMrBal">0</td>
+                                        <td class="text-right font-weight-bold" id="stmtMrBal">0</td>
+                                        <td class="text-right font-weight-bold" id="stmtGrandBal">0</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+
+                        <!-- Official Bank Deposits Breakdown Table -->
+                        <div class="official-bank-breakdown" style="margin-top:14px;">
+                            <table class="official-stmt-table">
+                                <thead>
+                                    <tr>
+                                        <th rowspan="2" style="width:34%; text-align:left;">බැංකු ගිණුම් එකතුව (රු.)</th>
+                                        <th colspan="2" class="th-prajaseva">ප්‍රජාසේවා පදනම (රු.)</th>
+                                        <th colspan="2" class="th-maranadhara">මරණාධාර (රු.)</th>
+                                        <th rowspan="2" style="width:14%;" class="th-grand">එකතුව (රු.)<br><small>මුළු එකතුව</small></th>
+                                    </tr>
+                                    <tr>
+                                        <th style="width:13%;">මාසය</th>
+                                        <th style="width:15%;">එකතුව</th>
+                                        <th style="width:13%;">මාසය</th>
+                                        <th style="width:15%;">එකතුව</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="stmtBankBody">
+                                    <!-- Dynamic Bank Accounts & FDs Rows -->
+                                </tbody>
+                                <tfoot>
+                                    <tr class="total-row-bank">
+                                        <td><strong>මුළු තැන්පතු එකතුව</strong></td>
+                                        <td class="text-right" id="stmtBankCurPj">0</td>
+                                        <td class="text-right font-weight-bold" id="stmtBankPj">0</td>
+                                        <td class="text-right" id="stmtBankCurMr">0</td>
+                                        <td class="text-right font-weight-bold" id="stmtBankMr">0</td>
+                                        <td class="text-right font-weight-bold" id="stmtBankGrand">0</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+
+                        <!-- Official Signatures Block -->
+                        <div class="minimal-sig-row">
+                            <div class="sig-box">
+                                <p>...........................................................</p>
+                                <p><strong>ලාල් දිසානායක - භාණ්ඩාගාරික</strong></p>
+                            </div>
+                            <div class="sig-box">
+                                <p>...........................................................</p>
+                                <p><strong>ලේකම් / සභාපති</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Full-Screen Interactive Lightbox Photo Gallery Modal for Events -->
+    <div id="eventLightboxModal" class="modal-backdrop">
+        <div class="modal-box" style="max-width:850px; background:#0F172A; color:white; padding:16px;">
+            <div class="modal-header" style="border-bottom:1px solid rgba(255,255,255,0.1); margin-bottom:12px;">
+                <h3 id="lightboxEventTitle" style="color:var(--secondary-color);"></h3>
+                <button class="close-btn" style="color:#fff;" onclick="closeEventLightbox()">&times;</button>
+            </div>
+            
+            <div style="position:relative; text-align:center; min-height:360px; display:flex; align-items:center; justify-content:center;">
+                <button class="btn btn-secondary btn-sm" style="position:absolute; left:10px; z-index:10; background:rgba(0,0,0,0.6); color:#fff; border:none;" onclick="prevLightboxPhoto()">
+                    <i class="fa-solid fa-chevron-left fa-lg"></i>
+                </button>
+                
+                <img id="lightboxCurrentImg" src="" alt="Gallery Image" style="max-height:480px; max-width:100%; object-fit:contain; border-radius:8px; border:1px solid rgba(255,255,255,0.2);">
+                
+                <button class="btn btn-secondary btn-sm" style="position:absolute; right:10px; z-index:10; background:rgba(0,0,0,0.6); color:#fff; border:none;" onclick="nextLightboxPhoto()">
+                    <i class="fa-solid fa-chevron-right fa-lg"></i>
+                </button>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; font-size:0.88rem; color:#94A3B8;">
+                <span id="lightboxPhotoCounter">Photo 1 of 1</span>
+                <span id="lightboxEventDate"></span>
+            </div>
+            
+            <!-- Thumbnail Carousel Bar -->
+            <div id="lightboxThumbnailsBar" style="display:flex; gap:8px; margin-top:12px; overflow-x:auto; padding-bottom:6px;">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Executive Committee Official Group Photo Upload Modal -->
+    <div id="groupPhotoModal" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>නිලධාරී මණ්ඩලයේ සමූහ ඡායාරූපය වෙනස් කිරීම (Group Photo)</h3>
+                <button class="close-btn" onclick="closeGroupPhotoModal()">&times;</button>
+            </div>
+            <form id="groupPhotoForm" onsubmit="handleGroupPhotoSubmit(event)">
+                <input type="hidden" id="groupPhotoBase64">
+                <div class="form-grid">
+                    <div class="form-group full" style="border:1px dashed #94A3B8; padding:16px; border-radius:8px; background:#F8FAFC; text-align:center;">
+                        <label for="groupPhotoFile" style="cursor:pointer; color:var(--primary-color); font-weight:700;">
+                            <i class="fa-solid fa-camera-retro" style="font-size:1.4rem;"></i><br>අලුත් සමූහ ඡායාරූපයක් තෝරන්න (Upload Group Photo):
+                        </label>
+                        <input type="file" id="groupPhotoFile" accept="image/*" onchange="handleGroupPhotoFileChange(event)" style="margin-top:10px;">
+                        
+                        <div id="groupPhotoPreviewBox" style="display:none; margin-top:12px;">
+                            <img id="groupPhotoPreviewImg" src="" alt="Group Preview" style="max-height:220px; width:100%; object-fit:cover; border-radius:8px; border:2px solid var(--secondary-color);">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeGroupPhotoModal()">අවලංගුයි</button>
+                    <button type="submit" class="btn btn-primary">ඡායාරූපය සුරකින්න</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- AGM Committee Member & Positions Config Modal -->
+    <div id="committeeModal" class="modal-backdrop">
+        <div class="modal-box" style="max-width:650px;">
+            <div class="modal-header">
+                <h3 id="committeeModalTitle">නිලධාරී මණ්ඩලය සහ ධුර පත්කිරීම (Committee Member & Positions)</h3>
+                <button class="close-btn" onclick="closeCommitteeModal()">&times;</button>
+            </div>
+            <form id="committeeForm" onsubmit="handleCommitteeSubmit(event)">
+                <input type="hidden" id="comId">
+                <input type="hidden" id="comPhotoBase64">
+
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label for="comMemberSelect">සාමාජික ලේඛනයෙන් තෝරන්න (Select Registered Member):</label>
+                        <select id="comMemberSelect" onchange="onCommitteeMemberSelectChange()">
+                            <option value="">-- අලුත් අයෙකු / Custom Entry --</option>
+                            <!-- Dynamic Members List -->
+                        </select>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="comName">සම්පූර්ණ නම (Full Name):</label>
+                        <input type="text" id="comName" placeholder="උදා: කේ. ඒ. ජයන්ත පෙරේරා" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comPositionSi">ධුරය (Position / Designation):</label>
+                        <select id="comPositionSi" required>
+                            <option value="සභාපති (President)">සභාපති (President)</option>
+                            <option value="උප සභාපති (Vice President)">උප සභාපති (Vice President)</option>
+                            <option value="ලේකම් (Secretary)">ලේකම් (Secretary)</option>
+                            <option value="උප ලේකම් (Asst. Secretary)">උප ලේකම් (Asst. Secretary)</option>
+                            <option value="භාණ්ඩාගාරික (Treasurer)">භාණ්ඩාගාරික (Treasurer)</option>
+                            <option value="උප භාණ්ඩාගාරික (Asst. Treasurer)">උප භාණ්ඩාගාරික (Asst. Treasurer)</option>
+                            <option value="කාරක සභික (Committee Member)">කාරක සභික (Committee Member)</option>
+                            <option value="ගණකාධිකාරී / විගණක (Auditor)">ගණකාධිකාරී / විගණක (Auditor)</option>
+                            <option value="උපදේශක (Advisor)">උපදේශක (Advisor)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comCategory">වර්ගය (Role Category):</label>
+                        <select id="comCategory" required>
+                            <option value="EXECUTIVE">කාර්ය සාධක නිලධාරී (Executive Officer)</option>
+                            <option value="COMMITTEE">කාරක සභික (Committee Member)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comPhone">දුරකථන අංකය (Phone):</label>
+                        <input type="text" id="comPhone" placeholder="077XXXXXXX">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comArea">ප්‍රදේශය (Region):</label>
+                        <input type="text" id="comArea" placeholder="උදා: එක්වත්ත / මහවත්ත">
+                    </div>
+
+                    <div class="form-group full" style="border:1px dashed #94A3B8; padding:12px; border-radius:8px; background:#F8FAFC;">
+                        <label for="comPhotoFile" style="cursor:pointer; color:var(--primary-color);">
+                            <i class="fa-solid fa-camera"></i> නිලධාරියාගේ කුඩා ඡායාරූපය (Upload Small Profile Photo):
+                        </label>
+                        <input type="file" id="comPhotoFile" accept="image/*" onchange="handleCommitteePhotoUpload(event)" style="margin-top:6px;">
+                        
+                        <div id="comPhotoPreviewBox" style="display:none; margin-top:10px; text-align:center;">
+                            <img id="comPhotoPreviewImg" src="" alt="Profile Preview" style="width:70px; height:70px; border-radius:50%; object-fit:cover; border:2px solid var(--secondary-color);">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeCommitteeModal()">අවලංගුයි</button>
+                    <button type="submit" class="btn btn-primary">තොරතුරු සුරකින්න</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add New Community Event & Multi-Photo Upload Modal -->
+    <div id="eventModal" class="modal-backdrop">
+        <div class="modal-box" style="max-width:680px;">
+            <div class="modal-header">
+                <h3>අලුත් උත්සවයක් සහ ඡායාරූප එකතුවක් ඇතුළත් කිරීම (Multi-Photo Event)</h3>
+                <button class="close-btn" onclick="closeEventModal()">&times;</button>
+            </div>
+            <form id="eventForm" onsubmit="handleEventSubmit(event)">
+                <input type="hidden" id="eventId">
+                
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label for="eventTitle">උත්සවයේ / සත්‍යකාර්යේ නම:</label>
+                        <input type="text" id="eventTitle" placeholder="උදා: 2026 Poson Dansala / ළමා දින සැමරුම" required>
+                    </div>
+                    <div class="form-group full">
+                        <label for="eventDate">දිනය:</label>
+                        <input type="date" id="eventDate" required>
+                    </div>
+                    <div class="form-group full">
+                        <label for="eventDescription">විස්තරය:</label>
+                        <textarea id="eventDescription" rows="3" style="width:100%; padding:10px; border-radius:6px; border:1px solid #CBD5E1;" placeholder="උත්සවය පිළිබඳ විස්තරය..." required></textarea>
+                    </div>
+
+                    <div class="form-group full" style="border:1px dashed #94A3B8; padding:16px; border-radius:8px; background:#F8FAFC;">
+                        <label for="eventPhotosFile" style="cursor:pointer; color:var(--primary-color); font-weight:700;">
+                            <i class="fa-solid fa-images" style="font-size:1.2rem;"></i> උත්සවයේ ඡායාරූප කිහිපයක් එකවර තෝරන්න (Upload Multiple Event Photos):
+                        </label>
+                        <input type="file" id="eventPhotosFile" accept="image/*" multiple onchange="handleMultipleEventPhotosUpload(event)" style="margin-top:8px;">
+                        
+                        <div id="eventPhotosPreviewContainer" style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;">
+                            <!-- Preview Thumbnails -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeEventModal()">අවලංගුයි</button>
+                    <button type="submit" class="btn btn-primary">උත්සවය පළකරන්න</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Public Member Join Application Modal -->
+    <div id="joinRequestModal" class="modal-backdrop">
+        <div class="modal-box" style="max-width:650px;">
+            <div class="modal-header">
+                <h3 data-i18n="joinTitle">ප්‍රජාසේවා සාමාජිකත්වයට අයදුම් කිරීම (Membership Application)</h3>
+                <button class="close-btn" onclick="closePublicJoinModal()">&times;</button>
+            </div>
+            <form id="joinRequestForm" onsubmit="handlePublicJoinSubmit(event)">
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <p style="font-size:0.85rem; color:var(--text-muted);" data-i18n="joinDesc">
+                            ප්‍රජාසේවා පදනමේ සාමාජිකත්වය ලබාගැනීම සඳහා පහත තොරතුරු නිවැරදිව ඇතුළත් කරන්න. නිලධාරී මණ්ඩලය විසින් ඔබගේ ඉල්ලීම පරීක්ෂා කර අනුමත කරනු ඇත.
+                        </p>
+                    </div>
+                    <div class="form-group full">
+                        <label for="reqName">ඔබගේ සම්පූර්ණ නම (Full Name):</label>
+                        <input type="text" id="reqName" placeholder="උදා: එම්. ඒ. සුගත් ශාන්ත" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reqNic">ජාතික හැඳුනුම්පත් අංකය (NIC):</label>
+                        <input type="text" id="reqNic" placeholder="198012345678" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reqProfession">වෘත්තිය / රකියාව:</label>
+                        <input type="text" id="reqProfession" placeholder="උදා: රාජ්‍ය සේවක / ව්‍යාපාරික" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reqBloodGroup">ලේ කාණ්ඩය (Blood Group):</label>
+                        <select id="reqBloodGroup">
+                            <option value="O+">O+ (Positive)</option>
+                            <option value="A+">A+ (Positive)</option>
+                            <option value="B+">B+ (Positive)</option>
+                            <option value="AB+">AB+ (Positive)</option>
+                            <option value="O-">O- (Negative)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="reqBirthday">උපන්දිනය (Birthday):</label>
+                        <input type="date" id="reqBirthday" required>
+                    </div>
+                    <div class="form-group full">
+                        <label for="reqAddress">ලිපිනය (Address):</label>
+                        <input type="text" id="reqAddress" placeholder="නො. 15, එක්වත්ත පාර, මහවත්ත" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reqPhone">දුරකථන අංකය (Phone):</label>
+                        <input type="text" id="reqPhone" placeholder="07X XXXXXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reqSpouse">බිරිඳගේ / සැමියාගේ නම (Spouse):</label>
+                        <input type="text" id="reqSpouse" placeholder="Spouse Name">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closePublicJoinModal()">අවලංගුයි</button>
+                    <button type="submit" class="btn btn-primary" data-i18n="submitRequestBtn">ඉල්ලුම්පත්‍රය යොමු කරන්න (Submit Application)</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add New Asset Modal -->
+    <div id="equipmentModal" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>ස්ථාවර වත්කම් ඇතුළත් කිරීම</h3>
+                <button class="close-btn" onclick="closeEquipmentModal()">&times;</button>
+            </div>
+            <form id="equipmentForm" onsubmit="handleEquipmentSubmit(event)">
+                <input type="hidden" id="eqId">
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label for="eqItemName">වත්කමේ / භාණ්ඩයේ නම:</label>
+                        <input type="text" id="eqItemName" placeholder="උදා: මාර්කී කූඩාරම් / ප්ලාස්ටික් පුටු / ශබ්ද පද්ධතිය" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="eqCategory">කාණ්ඩය:</label>
+                        <select id="eqCategory">
+                            <option value="TENT">කූඩාරම් (Tents)</option>
+                            <option value="FURNITURE">ලී හා ප්ලාස්ටික් භාණ්ඩ (Furniture)</option>
+                            <option value="ELECTRONICS">විදුලි හා ඉලෙක්ට්‍රොනික් (Electronics)</option>
+                            <option value="KITCHENWARE">පොදු පිසින භාණ්ඩ (Kitchenware)</option>
+                            <option value="OFFICE">කාර්යාලීය උපකරණ (Office)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="eqTotalQty">ප්‍රමාණය (Quantity):</label>
+                        <input type="number" id="eqTotalQty" value="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="eqBorrowDate">ලබාගත් / මිලදී ගත් දිනය:</label>
+                        <input type="date" id="eqBorrowDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="eqValue">තක්සේරු වටිනාකම (රු.):</label>
+                        <input type="number" step="0.01" id="eqValue" placeholder="150000.00">
+                    </div>
+                    <div class="form-group full">
+                        <label for="eqStatus">තත්ත්වය / පවතින ස්ථානය:</label>
+                        <input type="text" id="eqStatus" placeholder="උදා: යහපත් තත්ත්වයේ (පොදු ශාලාව)" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeEquipmentModal()">අවලංගුයි</button>
+                    <button type="submit" class="btn btn-primary">සුරකින්න</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Receipt Image Modal -->
+    <div id="viewReceiptModal" class="modal-backdrop">
+        <div class="modal-box" style="max-width:650px;">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-receipt"></i> බිල්පත / ලදුපත (Attached Receipt Image)</h3>
+                <button class="close-btn" onclick="closeViewReceiptModal()">&times;</button>
+            </div>
+            <div style="text-align:center; padding:15px;">
+                <img id="fullReceiptImg" src="" alt="Bill Receipt" style="max-width:100%; max-height:450px; border-radius:8px; border:1px solid #CBD5E1; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+                <p id="fullReceiptDesc" style="margin-top:10px; font-weight:600; color:var(--text-main);"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeViewReceiptModal()">වසා දමන්න</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Role Authentication PIN Modal -->
+    <div id="authModal" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 data-i18n="treasurerAuthTitle">පාලන අංශ පිවිසුම (Administration Login)</h3>
+                <button class="close-btn" onclick="closeAuthModal()">&times;</button>
+            </div>
+            <form id="authForm" onsubmit="handleAuthSubmit(event)">
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <p style="font-size:0.88rem; color:var(--text-muted);" data-i18n="treasurerAuthDesc">
+                            ඔබගේ ධුරයට අදාළ PIN අංකය ඇතුළත් කරන්න (භාණ්ඩාගාරික: 1234, ලේකම්: 5678, සභාපති: 9999):
+                        </p>
+                    </div>
+                    <div class="form-group full">
+                        <label for="treasurerPin" data-i18n="pinLabel">PIN අංකය:</label>
+                        <input type="password" id="treasurerPin" placeholder="****" maxlength="8" required style="font-size:1.4rem; letter-spacing:4px; text-align:center;">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeAuthModal()">අවලංගුයි</button>
+                    <button type="submit" class="btn btn-primary" data-i18n="unlockBtn">අගුලු හරින්න (Unlock Access)</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- New Transaction Modal -->
+    <div id="txModal" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="txModalTitle">අලුත් ගනුදෙනුවක් ඇතුළත් කරන්න</h3>
+                <button class="close-btn" onclick="closeTxModal()">&times;</button>
+            </div>
+            <form id="txForm" onsubmit="handleTxSubmit(event)">
+                <input type="hidden" id="txId">
+                <input type="hidden" id="txReceiptBase64">
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="txType">ගනුදෙනු වර්ගය:</label>
+                        <select id="txType" required onchange="updateCategoryDropdown()">
+                            <option value="INCOME">ලැබීම (Income)</option>
+                            <option value="EXPENSE">ගෙවීම (Expense)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="txFund">අරමුදල:</label>
+                        <select id="txFund" required>
+                            <option value="PRAJASEVA">ප්‍රජාසේවා පදනම අරමුදල</option>
+                            <option value="MARANADHARA">මරණාධාර අරමුදල</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="txDate">දිනය:</label>
+                        <input type="date" id="txDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="txCategory">කාණ්ඩය:</label>
+                        <select id="txCategory" required>
+                            <!-- Dynamic -->
+                        </select>
+                    </div>
+                    <div class="form-group full">
+                        <label for="txDescription">විස්තරය / ලදුපත / විවුචර් නො.:</label>
+                        <input type="text" id="txDescription" placeholder="උදා: සාමාජික මුදල් / රැෆල් දිනුම් ඇදීම" required>
+                    </div>
+                    <div class="form-group full">
+                        <label for="txAmount">මුදල (රු.):</label>
+                        <input type="number" step="0.01" id="txAmount" placeholder="0.00" required>
+                    </div>
+
+                    <div class="form-group full" style="border:1px dashed #94A3B8; padding:12px; border-radius:8px; background:#F8FAFC;">
+                        <label for="txReceiptImage" style="cursor:pointer; color:var(--primary-color);">
+                            <i class="fa-solid fa-camera"></i> බිල්පතේ හෝ ලදුපතේ ඡායාරූපය (Optional Receipt Image):
+                        </label>
+                        <input type="file" id="txReceiptImage" accept="image/*" onchange="handleReceiptImageUpload(event)" style="margin-top:6px;">
+                        
+                        <div id="receiptPreviewBox" style="display:none; margin-top:10px; text-align:center;">
+                            <img id="receiptPreviewImg" src="" alt="Preview" style="max-height:140px; border-radius:6px; border:1px solid #CBD5E1;">
+                            <button type="button" class="btn-text" style="color:var(--accent-red); display:block; margin:6px auto;" onclick="removeReceiptImage()">
+                                <i class="fa-solid fa-trash"></i> ඡායාරූපය ඉවත් කරන්න
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeTxModal()">අවලංගුයි</button>
+                    <button type="submit" class="btn btn-primary">සුරකින්න</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Member Onboarding & Family & Committee Member Designation Modal -->
+    <div id="memberModal" class="modal-backdrop">
+        <div class="modal-box" style="max-width:680px;">
+            <div class="modal-header">
+                <h3>සාමාජික සහ පවුලේ තොරතුරු (Member Profile & Committee Role)</h3>
+                <button class="close-btn" onclick="closeMemberModal()">&times;</button>
+            </div>
+            <form id="memberForm" onsubmit="handleMemberSubmit(event)">
+                <input type="hidden" id="memberId">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="memCode">සාමාජික අංකය:</label>
+                        <input type="text" id="memCode" placeholder="MEM-001" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="memName">නම:</label>
+                        <input type="text" id="memName" placeholder="සාමාජිකයාගේ සම්පූර්ණ නම" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="memNic">ජාතික හැඳුනුම්පත් අංකය (NIC):</label>
+                        <input type="text" id="memNic" placeholder="721245678V / 197212345678">
+                    </div>
+                    <div class="form-group">
+                        <label for="memProfession">වෘත්තිය / රකියාව:</label>
+                        <input type="text" id="memProfession" placeholder="උදා: ගුරු / ව්‍යාපාරික / රාජ්‍ය සේවක">
+                    </div>
+                    <div class="form-group">
+                        <label for="memBloodGroup">ලේ කාණ්ඩය (Blood Group):</label>
+                        <select id="memBloodGroup">
+                            <option value="O+">O+ (Positive)</option>
+                            <option value="A+">A+ (Positive)</option>
+                            <option value="B+">B+ (Positive)</option>
+                            <option value="AB+">AB+ (Positive)</option>
+                            <option value="O-">O- (Negative)</option>
+                            <option value="A-">A- (Negative)</option>
+                            <option value="B-">B- (Negative)</option>
+                            <option value="AB-">AB- (Negative)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="memBirthday">උපන්දිනය (Birthday):</label>
+                        <input type="date" id="memBirthday" required>
+                    </div>
+                    <div class="form-group full">
+                        <label for="memAddress">ලිපිනය:</label>
+                        <input type="text" id="memAddress" placeholder="ලිපිනය">
+                    </div>
+                    <div class="form-group">
+                        <label for="memPhone">දුරකථන අංකය:</label>
+                        <input type="text" id="memPhone" placeholder="07X XXXXXXX">
+                    </div>
+                    <div class="form-group">
+                        <label for="memSpouse">බිරිඳගේ/සැමියාගේ නම:</label>
+                        <input type="text" id="memSpouse" placeholder="Spouse Name">
+                    </div>
+                    <div class="form-group">
+                        <label for="memAnnualFee">වාර්ෂික සාමාජික ගාස්තුව (රු.):</label>
+                        <input type="number" id="memAnnualFee" value="2400" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="memLastPaidYear">අන්තිමට ගෙවූ වර්ෂය:</label>
+                        <input type="number" id="memLastPaidYear" value="2026" min="2020" max="2035" required>
+                    </div>
+
+                    <!-- Executive Committee Member Assignment & Position Sync Section -->
+                    <div class="form-group full" style="border:1px solid var(--secondary-color); padding:16px; border-radius:8px; background:linear-gradient(135deg, #FFFBEB, #FEF3C7);">
+                        <label style="color:#92400E; font-weight:700; font-size:0.95rem; margin-bottom:8px; display:flex; align-items:center; gap:8px;">
+                            <i class="fa-solid fa-award"></i> මහා සභා රැස්වීමේ ධුරය / කාරක සභික තත්ත්වය (AGM Committee Position)
+                        </label>
+                        
+                        <div style="display:flex; gap:10px; align-items:center; margin-bottom:10px;">
+                            <input type="checkbox" id="memIsCommittee" onchange="toggleCommitteeFieldsInMemberModal()" style="width:18px; height:18px; cursor:pointer;">
+                            <label for="memIsCommittee" style="cursor:pointer; font-weight:600; color:#78350F;">මෙම සාමාජිකයා කාරක සභිකයෙකු / නිලධාරියෙකු වේ (Committee Member)</label>
+                        </div>
+
+                        <div id="memCommitteeFieldsBox" style="display:none; grid-template-columns: 1fr 1fr; gap:12px; margin-top:10px;">
+                            <div class="form-group">
+                                <label for="memCommitteePosition">ධුරය (Designation):</label>
+                                <select id="memCommitteePosition">
+                                    <option value="සභාපති (President)">සභාපති (President)</option>
+                                    <option value="උප සභාපති (Vice President)">උප සභාපති (Vice President)</option>
+                                    <option value="ලේකම් (Secretary)">ලේකම් (Secretary)</option>
+                                    <option value="උප ලේකම් (Asst. Secretary)">උප ලේකම් (Asst. Secretary)</option>
+                                    <option value="භාණ්ඩාගාරික (Treasurer)">භාණ්ඩාගාරික (Treasurer)</option>
+                                    <option value="උප භාණ්ඩාගාරික (Asst. Treasurer)">උප භාණ්ඩාගාරික (Asst. Treasurer)</option>
+                                    <option value="කාරක සභික (Committee Member)">කාරක සභික (Committee Member)</option>
+                                    <option value="ගණකාධිකාරී / විගණක (Auditor)">ගණකාධිකාරී / විගණක (Auditor)</option>
+                                    <option value="උපදේශක (Advisor)">උපදේශක (Advisor)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="memCommitteeCategory">වර්ගය (Role Category):</label>
+                                <select id="memCommitteeCategory">
+                                    <option value="EXECUTIVE">කාර්ය සාධක නිලධාරී (Executive Officer)</option>
+                                    <option value="COMMITTEE">කාරක සභික (Committee Member)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeMemberModal()">අවලංගුයි</button>
+                    <button type="submit" class="btn btn-primary">තොරතුරු සුරකින්න</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Record Member Payment Modal -->
+    <div id="payMemberModal" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>වාර්ෂික සාමාජික මුදල් ලැබීම සටහන් කිරීම</h3>
+                <button class="close-btn" onclick="closePayMemberModal()">&times;</button>
+            </div>
+            <form id="payMemberForm" onsubmit="handlePayMemberSubmit(event)">
+                <input type="hidden" id="payMemberId">
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label>සාමාජිකයා:</label>
+                        <strong id="payMemberNameDisplay" style="font-size:1.1rem; color:var(--primary-color);"></strong>
+                    </div>
+                    <div class="form-group">
+                        <label for="payYearsCount">ගෙවන වර්ෂ ගණන (Years):</label>
+                        <input type="number" id="payYearsCount" value="1" min="1" oninput="recalcMemberPayTotal()" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="payTotalAmount">එකතු මුදල (රු.):</label>
+                        <input type="number" id="payTotalAmount" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="payDate">ගෙවූ දිනය:</label>
+                        <input type="date" id="payDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="payFund">අරමුදල:</label>
+                        <select id="payFund">
+                            <option value="PRAJASEVA">ප්‍රජාසේවා පදනම</option>
+                            <option value="MARANADHARA">මරණාධාර</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closePayMemberModal()">අවලංගුයි</button>
+                    <button type="submit" class="btn btn-primary">ලැබීම සුරකින්න</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Funeral Aid Claim Modal -->
+    <div id="funeralModal" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>අවමංගල්‍යාධාර ගෙවීමේ ලේඛනය</h3>
+                <button class="close-btn" onclick="closeFuneralModal()">&times;</button>
+            </div>
+            <form id="funeralForm" onsubmit="handleFuneralSubmit(event)">
+                <input type="hidden" id="fnId">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="fnClaimNo">හිමිකම් නො.:</label>
+                        <input type="text" id="fnClaimNo" placeholder="FA-2026-01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="fnMemberCode">සාමාජික අංකය:</label>
+                        <input type="text" id="fnMemberCode" placeholder="MEM-001" required>
+                    </div>
+                    <div class="form-group full">
+                        <label for="fnMemberName">සාමාජිකයාගේ නම:</label>
+                        <input type="text" id="fnMemberName" placeholder="නම" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="fnDeceasedRelation">අභාවප්‍රාප්ත ඥාතියා:</label>
+                        <input type="text" id="fnDeceasedRelation" placeholder="උදා: සාමාජිකයා / බිරිඳ / මෑණියන්" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="fnPayoutAmount">ගෙවූ මුදල (රු.):</label>
+                        <input type="number" id="fnPayoutAmount" value="20000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="fnClaimDate">දිනය:</label>
+                        <input type="date" id="fnClaimDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="fnVoucherNo">විවුචර් නො.:</label>
+                        <input type="text" id="fnVoucherNo" placeholder="V-9000" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeFuneralModal()">අවලංගුයි</button>
+                    <button type="submit" class="btn btn-primary">ගෙවීම සුරකින්න</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bank Modal -->
+    <div id="bankModal" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>තැන්පතු / බැංකු ගිණුම ඇතුළත් කරන්න</h3>
+                <button class="close-btn" onclick="closeBankModal()">&times;</button>
+            </div>
+            <form id="bankForm" onsubmit="handleBankSubmit(event)">
+                <input type="hidden" id="bankId">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="bankName">බැංකුව / ආයතනය:</label>
+                        <input type="text" id="bankName" placeholder="උදා: කොමර්ෂල් බැංකුව" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="accNumber">ගිණුම් / ණය පත්‍ර අංකය:</label>
+                        <input type="text" id="accNumber" placeholder="3200044292" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="accType">ගිණුම් වර්ගය:</label>
+                        <select id="accType" required>
+                            <option value="FD">ස්ථාවර තැන්පතුව (Fixed Deposit)</option>
+                            <option value="SAVINGS">ඉතිරි කිරීමේ ගිණුම (Savings Account)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bankFund">අරමුදල:</label>
+                        <select id="bankFund" required>
+                            <option value="PRAJASEVA">ප්‍රජාසේවා පදනම</option>
+                            <option value="MARANADHARA">මරණාධාර</option>
+                            <option value="BOTH">දෙකටම පොදුයි</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="maturityDate">කල්පිරෙන දිනය (අදාළ නම්):</label>
+                        <input type="date" id="maturityDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="bankBalance">වර්තමාන ශේෂය (රු.):</label>
+                        <input type="number" step="0.01" id="bankBalance" placeholder="0.00" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeBankModal()">අවලංගුයි</button>
+                    <button type="submit" class="btn btn-primary">සුරකින්න</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/translations.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
