@@ -1,11 +1,12 @@
-// Firebase Cloud Firestore Configuration (Paste your keys from console.firebase.google.com here)
+// Firebase Cloud Firestore Configuration (Connected to prajaseva-padanama)
 const firebaseConfig = {
-    apiKey: "",
-    authDomain: "",
-    projectId: "",
-    storageBucket: "",
-    messagingSenderId: "",
-    appId: ""
+    apiKey: "AIzaSyDDscL465z1UZg1qU4gnTs8r8qHNV_ZLr4",
+    authDomain: "prajaseva-padanama.firebaseapp.com",
+    projectId: "prajaseva-padanama",
+    storageBucket: "prajaseva-padanama.firebasestorage.app",
+    messagingSenderId: "206444252479",
+    appId: "1:206444252479:web:cab7850411a7674ba6978a",
+    measurementId: "G-0XJLYFC6VD"
 };
 
 let db = null;
