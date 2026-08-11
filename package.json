@@ -1,0 +1,12 @@
+{
+  "name": "prajaseva-portal",
+  "version": "1.0.0",
+  "description": "Prajaseva Padanama Accounting & Community Portal",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
