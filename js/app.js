@@ -876,7 +876,16 @@ function renderPublicEventsGallery() {
             thumbsHTML += `</div>`;
         }
 
-        const deleteBtn = userRole !== "PUBLIC" ? `<button class="btn-text" style="color:var(--accent-red); margin-top:10px; display:inline-block;" onclick="deleteEvent('${ev.id}')"><i class="fa-solid fa-trash"></i> උත්සවය ඉවත් කරන්න</button>` : '';
+        const actionBtnsHTML = userRole !== "PUBLIC" ? `
+            <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('${ev.id}')">
+                    <i class="fa-solid fa-pen-to-square"></i> උත්සවය සංශෝධනය (Edit)
+                </button>
+                <button class="btn btn-secondary btn-sm" style="color:var(--accent-red); border-color:#FCA5A5;" onclick="deleteEvent('${ev.id}')">
+                    <i class="fa-solid fa-trash"></i> ඉවත් කරන්න
+                </button>
+            </div>
+        ` : '';
 
         card.innerHTML = `
             <div class="event-cover-container" onclick="openEventLightbox('${ev.id}', 0)">
@@ -888,10 +897,12 @@ function renderPublicEventsGallery() {
             <div style="padding:16px;">
                 <h4 style="font-size:1.05rem; font-weight:700; color:var(--primary-color); margin-bottom:6px;">${ev.title}</h4>
                 <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.5; margin-bottom:8px;">${ev.description}</p>
-                <button class="btn btn-secondary btn-sm" onclick="openEventLightbox('${ev.id}', 0)">
-                    <i class="fa-solid fa-expand"></i> ඡායාරූප සියල්ල බලන්න (${photoCount})
-                </button>
-                ${deleteBtn}
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                    <button class="btn btn-secondary btn-sm" onclick="openEventLightbox('${ev.id}', 0)">
+                        <i class="fa-solid fa-expand"></i> ඡායාරූප සියල්ල බලන්න (${photoCount})
+                    </button>
+                </div>
+                ${actionBtnsHTML}
             </div>
         `;
         grid.appendChild(card);
@@ -970,7 +981,7 @@ function closeEventLightbox() {
     activeLightboxEvent = null;
 }
 
-// Multi-Photo Upload Event Modal Functions
+// Multi-Photo Upload & Edit Event Modal Functions
 function openAddEventModal() {
     if (!requireOfficerAuth()) return;
     
@@ -979,6 +990,29 @@ function openAddEventModal() {
     tempEventPhotosList = [];
     renderEventPhotosPreviewThumbnails();
     document.getElementById("eventDate").value = new Date().toISOString().split("T")[0];
+    document.getElementById("eventModal").classList.add("active");
+}
+
+function editEvent(id) {
+    if (!requireOfficerAuth()) return;
+
+    const ev = appData.events.find(e => e.id === id);
+    if (!ev) return;
+
+    document.getElementById("eventId").value = ev.id;
+    document.getElementById("eventTitle").value = ev.title || "";
+    document.getElementById("eventDate").value = ev.date || "";
+    document.getElementById("eventDescription").value = ev.description || "";
+
+    if (ev.images && Array.isArray(ev.images) && ev.images.length > 0) {
+        tempEventPhotosList = [...ev.images];
+    } else if (ev.photoImg) {
+        tempEventPhotosList = [ev.photoImg];
+    } else {
+        tempEventPhotosList = [];
+    }
+
+    renderEventPhotosPreviewThumbnails();
     document.getElementById("eventModal").classList.add("active");
 }
 
@@ -1049,7 +1083,7 @@ function renderEventPhotosPreviewThumbnails() {
 
         div.innerHTML = `
             <img src="${base64}" style="width:100%; height:100%; object-fit:cover; border-radius:6px; border:1px solid #CBD5E1;">
-            <button type="button" onclick="removeUploadedEventPhoto(${idx})" style="position:absolute; top:-6px; right:-6px; background:#EF4444; color:#fff; border:none; border-radius:50%; width:20px; height:20px; font-size:10px; cursor:pointer; display:flex; align-items:center; justify-content:center;">&times;</button>
+            <button type="button" onclick="removeUploadedEventPhoto(${idx})" style="position:absolute; top:-6px; right:-6px; background:#EF4444; color:#fff; border:none; border-radius:50%; width:20px; height:20px; font-size:10px; cursor:pointer; display:flex; align-items:center; justify-content:center;" title="ඡායාරූපය ඉවත් කරන්න">&times;</button>
         `;
         container.appendChild(div);
     });
@@ -1059,20 +1093,34 @@ function handleEventSubmit(e) {
     e.preventDefault();
     if (!requireOfficerAuth()) return;
 
+    const id = document.getElementById("eventId").value;
     const title = document.getElementById("eventTitle").value;
     const date = document.getElementById("eventDate").value;
     const description = document.getElementById("eventDescription").value;
 
     const photosToSave = tempEventPhotosList.length > 0 ? [...tempEventPhotosList] : ["images/hero.jpg"];
 
-    const newId = "ev-" + Date.now();
-    appData.events.unshift({
-        id: newId,
-        title,
-        date,
-        description,
-        images: photosToSave
-    });
+    if (id) {
+        const idx = appData.events.findIndex(ev => ev.id === id);
+        if (idx !== -1) {
+            appData.events[idx] = {
+                ...appData.events[idx],
+                title,
+                date,
+                description,
+                images: photosToSave
+            };
+        }
+    } else {
+        const newId = "ev-" + Date.now();
+        appData.events.unshift({
+            id: newId,
+            title,
+            date,
+            description,
+            images: photosToSave
+        });
+    }
 
     saveData();
     closeEventModal();
