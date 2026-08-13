@@ -127,7 +127,9 @@ function loadData() {
             if (!appData.executiveGroupPhoto) appData.executiveGroupPhoto = "images/hero.jpg";
             if (!appData.equipment || appData.equipment.length === 0) appData.equipment = [...INITIAL_EQUIPMENT];
             if (!appData.funeralClaims) appData.funeralClaims = [...INITIAL_FUNERAL_CLAIMS];
-            if (!appData.events || appData.events.length === 0) appData.events = [...INITIAL_EVENTS];
+            if (!appData.events || appData.events.length < 3 || (appData.events[0] && appData.events[0].images && appData.events[0].images[0] === 'images/hero.jpg')) {
+                appData.events = [...INITIAL_EVENTS];
+            }
             saveData();
         } catch (e) {
             console.error("Error parsing saved data", e);
@@ -337,14 +339,19 @@ function updateAuthUI() {
         roleText.textContent = "Authorized Personnel Only";
     }
 
-    // Render Admin Add Event Button on Public Home Page
+    // Render Admin Add/Edit Event Buttons on Public Home Page
     const adminBtnContainer = document.getElementById("adminEventBtnContainer");
     if (adminBtnContainer) {
         if (userRole !== "PUBLIC") {
             adminBtnContainer.innerHTML = `
-                <button class="btn btn-primary" onclick="openAddEventModal()">
-                    <i class="fa-solid fa-cloud-arrow-up"></i> ${dict.officerUploadBtn}
-                </button>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button class="btn btn-primary" onclick="openAddEventModal()">
+                        <i class="fa-solid fa-plus-circle"></i> ${dict.officerUploadBtn}
+                    </button>
+                    <button class="btn btn-secondary" style="background:var(--secondary-color); color:var(--primary-color); font-weight:700;" onclick="openSelectEditEventModal()">
+                        <i class="fa-solid fa-pen-to-square"></i> උත්සවයක් සංශෝධනය (Edit Event)
+                    </button>
+                </div>
             `;
         } else {
             adminBtnContainer.innerHTML = `
@@ -991,6 +998,16 @@ function openAddEventModal() {
     renderEventPhotosPreviewThumbnails();
     document.getElementById("eventDate").value = new Date().toISOString().split("T")[0];
     document.getElementById("eventModal").classList.add("active");
+}
+
+function openSelectEditEventModal() {
+    if (!requireOfficerAuth()) return;
+    if (!appData.events || appData.events.length === 0) {
+        alert("සංශෝධනය කිරීමට උත්සව නොමැත. කරුණාකර පළමුව අලුත් උත්සවයක් එකතු කරන්න.");
+        openAddEventModal();
+        return;
+    }
+    editEvent(appData.events[0].id);
 }
 
 function editEvent(id) {
