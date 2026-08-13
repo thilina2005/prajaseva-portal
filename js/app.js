@@ -885,8 +885,8 @@ function renderPublicEventsGallery() {
 
         const actionBtnsHTML = userRole !== "PUBLIC" ? `
             <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
-                <button class="btn btn-secondary btn-sm" onclick="editEvent('${ev.id}')">
-                    <i class="fa-solid fa-pen-to-square"></i> උත්සවය සංශෝධනය (Edit)
+                <button class="btn btn-secondary btn-sm" style="background:#FFFBEB; color:#B45309; border-color:#FDE68A; font-weight:700;" onclick="editEvent('${ev.id}')">
+                    <i class="fa-solid fa-pen-to-square"></i> ✏️ උත්සවය සංශෝධනය (Edit Event)
                 </button>
                 <button class="btn btn-secondary btn-sm" style="color:var(--accent-red); border-color:#FCA5A5;" onclick="deleteEvent('${ev.id}')">
                     <i class="fa-solid fa-trash"></i> ඉවත් කරන්න
